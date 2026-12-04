@@ -110,6 +110,9 @@ h1 { font-size: 19px; font-weight: 700; }
 /* pushed to the right end, or onto its own line when the title is too long */
 .hint { margin-left: auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
 
+/* always on its own line so the panel doesn't jump when the title length changes */
+.hint.own-line { flex-basis: 100%; text-align: right; }
+
 h3 { font-size: 14px; font-weight: 700; }
 
 h3.second { margin-top: 10px; }

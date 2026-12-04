@@ -133,7 +133,11 @@ const View3 = (() => {
     const ax = svg.append("g").attr("class", "axis").attr("transform", `translate(0,${h - m.b})`)
       .call(d3.axisBottom(x).ticks(Math.min(8, w / 80)).tickSize(3).tickFormat(d3.format("d")));
     ax.select(".domain").attr("stroke", "#CBD2D9");
-    ax.append("text").attr("x", w - m.r).attr("y", 15).attr("text-anchor", "end").text("transition →");
+    const axLabel = ax.append("text").attr("x", w - m.r).attr("y", 15).attr("text-anchor", "end").text("transition →");
+    // hide tick numbers that would run into the axis label
+    const labelLeft = axLabel.node().getBoundingClientRect().left;
+    ax.selectAll(".tick text").filter(function () { return this.getBoundingClientRect().right > labelLeft - 4; })
+      .attr("display", "none");
 
     const bar = svg.append("g").selectAll("g").data(counts).join("g");
     bar.append("rect").attr("x", c => x(c.t + 1)).attr("width", bw)
