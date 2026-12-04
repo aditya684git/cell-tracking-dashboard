@@ -3,7 +3,7 @@
 - **Date:** 2026-12-04
 - **Tool:** Claude Code
 - **Model:** Claude Opus 5.5, high effort
-- **Covers:** Changes after the professor's feedback, the process book PDF, the AI use statement, link fixes and this prompt history.
+- **Covers:** Changes after the professor's feedback, the process book PDF, the AI use statement, link fixes, this prompt history and the screencast pop-up.
 
 Prompts and responses are word for word. Each tool call is shortened to one line; file contents, diffs, command output and internal system messages are left out. The user's Windows home folder is shown as `~`.
 
@@ -573,3 +573,115 @@ The third file has the right content. In your prompt the path now reads "(~\...)
 - *Ran a command: List rendered headings to find the unexpected one*
 - *Edited `<scratchpad>/history/export_history.py`*
 - *Ran a command: Re-export, re-render and list second-level headings*
+- *Ran a command: Screenshot GitHub-styled render of the history file*
+- *Read `<scratchpad>/history/shots/gh_top_1100x900.png`*
+- *Read `<scratchpad>/history/shots/gh_prompt4_end_1100x900.png`*
+- *Ran a command: Search ai-history for private details*
+
+Nothing private is left; every hit is ordinary text. To report exactly what the export removed or replaced, I'll count the replacements:
+
+- *Ran a command: Count what was removed or replaced during export*
+- *Ran a command: Commit and push the prompt history*
+
+The prompt history is in the repo and pushed as `2b90a37` ("Add AI prompt history"). The line-ending warnings in the push output are only Git normalising files on Windows; they don't change what GitHub shows.
+
+**`ai-history/` has four files:**
+- `2026-11-21_build-d3-dashboard.md`: 2 prompts (the brief, your answers) and the full build
+- `2026-11-21_process-book.md`: 1 prompt (creating the process book)
+- `2026-12-04_feedback-and-submission-files.md`: 7 prompts, from the professor's feedback through to your confirmation for this export
+- `README.md`: the index, with date, link and a one-line summary per file, the tool and model, and a link to `../ai-use-statement.pdf`
+
+Each file starts with the date, the tool (Claude Code) and the model (Claude Opus 5.5, high effort). Prompts and responses are word for word, labelled "Prompt N" and "Response N", with prompts shown as quotes. Each tool call is one line, such as "Edited `js/view1.js`" or "Ran `python prep/build_data.py`". File contents, command output, internal system messages and my internal reasoning are left out. The two briefs you attached as PDFs show as "(Attached file: …)".
+
+The main README now reads: "AI use statement (PDF) and AI prompt history", with the second part linking to `ai-history/`.
+
+**GitHub check:** I rendered every file through GitHub's own Markdown service. There are no unclosed code blocks and no HTML swallowed by the renderer. Each file has exactly one `## Prompt` heading per prompt, and the tables render. Two formatting fixes were needed:
+- My reply headings were shifted down two levels, so they sit below "Response N".
+- A `---` line in your pasted AI-statement text had turned the line above it into a heading, so I escaped it to show as plain text.
+
+Screenshots of the rendered pages read cleanly.
+
+**Search results:**
+
+| Term | Found in the final files | Action |
+|---|---|---|
+| `@` | `@media print` (CSS, 5 times) and the word "@" in your own prompt | Kept, not private |
+| `adity` | "Aditya" (team names) and `aditya684git.github.io` (the public live-site address) | Kept |
+| `token` | Only in your prompt ("…email addresses, tokens, keys…") | Kept |
+| `key` | "← → keys" (the View 3 hint) and your prompt | Kept |
+| `password` | Only in your prompt | Kept |
+
+**What was removed or replaced:**
+- **Home-folder paths:** 132 instances of `~\…` before redaction, none left. 80 became `<scratchpad>`, 5 became `~`, and the rest (paths inside the project) became relative paths like `js/view1.js`. Your own prompt's "(~\...)" now reads "(~\...)".
+- **Email:** your email address only ever appeared in automatic context notes, which aren't prompts or replies, so it was never exported. There were no tokens, keys or passwords in the session.
+
+For the later re-export, the converter is in the scratchpad: `<scratchpad>\history\export_history.py`. A reboot or cleanup can clear that folder; if it's gone, I can rebuild the script. The current 2026-12-04 file stops just before this final commit, and the re-export will add the rest of the session.
+
+---
+
+## Prompt 8
+
+*2026-12-04 16:16*
+
+> Add our screencast to the dashboard as a pop-up video player. Video: https://youtu.be/L0yz1CxpqFk  
+>
+> 1. Header button  
+> Add a "Video" button in the header next to the "Process book" link, in the same style. The dashboard layout must not change and must still fit one screen at 1440×900 with no scrolling.  
+>
+> 2. Pop-up player  
+> - Clicking "Video" opens a centered pop-up over the dashboard with a dark semi-transparent backdrop.  
+> - Inside: the YouTube player as a 16:9 iframe, about min(960px, 90vw) wide, using https://www.youtube-nocookie.com/embed/L0yz1CxpqFk. Allow fullscreen. Title the iframe "Project screencast".  
+> - Close it with a × button in the top-right corner, the Esc key, or a click on the backdrop.  
+> - Set the iframe src only when the pop-up opens and clear it when it closes, so the video never loads in the background and stops playing when closed.  
+> - Accessibility: role="dialog", aria-modal="true", aria-label "Project screencast". Move focus to the × button when it opens and back to the Video button when it closes.  
+> - Use the same font and colours as the rest of the dashboard.  
+>
+> 3. README  
+> Add a "Screencast" link to https://youtu.be/L0yz1CxpqFk next to the website link.  
+>
+> 4. Check  
+> Open and close the pop-up all three ways, check that the video plays and that sound stops on close, and check the console for errors. Take screenshots at 1440×900 with the pop-up closed and open.  
+>
+> 5. Prompt history  
+> Re-export ai-history/2026-12-04_feedback-and-submission-files.md so it includes the rest of this session up to now, with the same rules as before (word-for-word prompts and responses, one-line tool calls, private paths removed). Update ai-history/README.md if the summary changes.  
+>
+> Code comments only where needed, short and plain. Commit with a short message and push. Do not add "Co-Authored-By: Claude", "Generated with Claude Code" or any other Claude mention to the commit message.  
+
+### Response 8
+
+I'll check the repo state, the README's current links, and whether this session is still logging to the same history file.
+
+- *Ran a command: Check repo, README links, session log and helper files*
+- *Searched for `pb-link|selector|<script` in `index.html`*
+- *Ran `python -m http.server 8765 --bind 127.0.0.1`*
+- *Edited `index.html`*
+- *Edited `index.html`*
+- *Edited `index.html`*
+
+Now the pop-up behaviour in its own small file, `js/video.js`:
+
+- *Wrote `js/video.js`*
+- *Edited `css/style.css`*
+- *Edited `README.md`*
+- *Wrote `<scratchpad>/video_test.mjs`*
+- *Ran a command: Run pop-up open/close and playback test in headless Edge*
+- *Ran a command: Summarize console messages from the test run*
+- *Edited `index.html`*
+- *Ran a command: Rerun the pop-up test with in-frame video checks*
+
+Edge didn't start, most likely because the previous run's Edge processes still hold the same profile folder. Rerunning with a fresh output folder:
+
+- *Ran `node video_test.mjs videotest2 2>&1`*
+- *Read `<scratchpad>/videotest2/video_open_1440x900.png`*
+- *Read `<scratchpad>/video_test.mjs`*
+- *Ran a command: Attach to the YouTube frame target and rerun the test*
+
+My patch put a real line break inside a JavaScript string. I'll fix that line directly:
+
+- *Read `<scratchpad>/video_test.mjs`*
+- *Edited `<scratchpad>/video_test.mjs`*
+- *Ran `node video_test.mjs videotest3 2>&1`*
+- *Read `<scratchpad>/videotest3/video_closed_1440x900.png`*
+- *Edited `<scratchpad>/history/export_history.py`*
+- *Edited `ai-history/README.md`*
+- *Ran a command: Re-export the prompt history files*

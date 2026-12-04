@@ -20,6 +20,7 @@
       <span class="selector-label">Model</span>
       <div id="model-selector" class="seg" role="group" aria-label="Highlight a model"></div>
       <a class="pb-link" href="process.html">Process book</a>
+      <button class="pb-link" id="video-btn" type="button" aria-haspopup="dialog">Video</button>
     </div>
   </header>
 
@@ -74,11 +75,21 @@
 
   <div id="tooltip" role="tooltip"></div>
 
+  <div id="video-modal" class="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Project screencast">
+      <button class="modal-close" id="video-close" type="button" aria-label="Close video">×</button>
+      <div class="video-frame">
+        <iframe id="video-frame" title="Project screencast" allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
   <script src="js/main.js"></script>
   <script src="js/view1.js"></script>
   <script src="js/view2.js"></script>
   <script src="js/view3.js"></script>
+  <script src="js/video.js"></script>
   <script>start();</script>
 </body>
 </html>
