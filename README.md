@@ -12,7 +12,7 @@ All three views are on one screen and are linked:
 
 | View | Shows | Interactions |
 |---|---|---|
-| 1 · Overview | F1 by cell line (dot plot: filled = pooled, hollow = each sequence) and the type of each model's errors | click a row to outline that cell line in View 2 · click a model to highlight it everywhere · hover for details |
+| 1 · Overview | F1 by cell line (dot plot: filled = average, hollow = each sequence) and the type of each model's errors | click a row to outline that cell line in View 2 · click a model to highlight it everywhere · hover for details |
 | 2 · Zoom & filter | F1 for every sequence × model (grey ramp 0.78–0.98, darker = more links lost) and the number of true links per sequence | hover for details (also rings the sequence in View 1) · click a cell to open it in View 3 |
 | 3 · Details | the links of 4 consecutive transitions in image coordinates (correct, wrong, missed) and an error timeline for the whole sequence | Previous / Next or ← → · click the timeline to jump · hover a link to see its true link |
 

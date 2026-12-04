@@ -45,7 +45,7 @@
         They need to know which model to trust <em>for their cell line</em>, and what kind of mistakes it will make. The brief lists four tasks, and each view answers at least one:</p>
       <table>
         <tr><th>Task from the brief</th><th>Where it is answered</th></tr>
-        <tr><td>Summarize model performance</td><td>View 1, pooled F1 and error types per model</td></tr>
+        <tr><td>Summarize model performance</td><td>View 1, average F1 and error types per model</td></tr>
         <tr><td>Compare performance across cell lines</td><td>View 1 rows, View 2 row groups</td></tr>
         <tr><td>Compare predictions with ground truth per sequence</td><td>View 2, one cell per sequence × model</td></tr>
         <tr><td>Locate disagreements and inspect the affected tracks</td><td>View 3, individual links in image coordinates</td></tr>
@@ -261,7 +261,7 @@
         <figure><img src="img/v1_m2_final.png" alt="Milestone 2 View 1 in Python" loading="lazy" width="1600" height="858">
           <figcaption><span class="tag before">Before</span>View 1 in Python: two panels side by side, direct labels on the top row.</figcaption></figure>
         <figure style="max-width:300px"><img src="img/d3_view1.png" alt="D3 View 1 in a narrow column" loading="lazy" width="376" height="817">
-          <figcaption><span class="tag kept">After</span>D3: panels stacked, and the pooled F1 values moved into a clickable legend that doubles as a model picker.</figcaption></figure>
+          <figcaption><span class="tag kept">After</span>D3: panels stacked, and the average F1 values moved into a clickable legend that doubles as a model picker.</figcaption></figure>
       </div>
       <div class="row grid2">
         <figure><img src="img/v2_m2_final.png" alt="Milestone 2 View 2 in Python" loading="lazy" width="1600" height="1405">
@@ -299,7 +299,7 @@
 
       <div class="finding">
         <h3>LAP is the safe choice everywhere</h3>
-        <p>LAP has the best F1 in every cell line, and its F1 stays between 0.94 and 0.98 on all 12 sequences (pooled 0.96). Its precision is 0.99:
+        <p>LAP has the best F1 in every cell line, and its F1 stays between 0.94 and 0.98 on all 12 sequences (average 0.96). Its precision is 0.99:
           when LAP makes a link, it is almost always right.</p>
       </div>
 

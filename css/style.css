@@ -5,11 +5,12 @@
   --page: #F3F5F7;
   --wrong: #D55E00;
   --fs: 12px;
+  --fs-sm: 11px;
 }
 
 /* a bit more room on big screens */
 @media (min-width: 1800px) and (min-height: 1000px) {
-  :root { --fs: 13px; }
+  :root { --fs: 13px; --fs-sm: 12px; }
 }
 
 * { box-sizing: border-box; }
@@ -28,7 +29,7 @@ body {
   font-size: var(--fs);
 }
 
-h1, h2, h3, p { margin: 0; }
+h1, h3, p { margin: 0; }
 
 .top {
   display: flex;
@@ -42,7 +43,7 @@ h1, h2, h3, p { margin: 0; }
 
 h1 { font-size: 19px; font-weight: 700; }
 
-.subtitle { color: var(--muted); margin-top: 2px; }
+.subtitle { color: var(--muted); font-size: var(--fs-sm); margin-top: 2px; }
 
 .selector { display: flex; align-items: center; gap: 10px; }
 
@@ -104,44 +105,16 @@ h1 { font-size: 19px; font-weight: 700; }
   border-radius: 8px;
 }
 
-.panel-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding-bottom: 6px;
-  margin-bottom: 8px;
-  border-bottom: 1px solid var(--grid);
-}
+.title-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
 
-h2 {
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-}
-
-.step {
-  display: inline-block;
-  width: 18px;
-  height: 18px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: #fff;
-  font-size: 11px;
-  line-height: 18px;
-  text-align: center;
-}
-
-.hint { color: var(--muted); font-size: 11px; white-space: nowrap; }
+/* pushed to the right end, or onto its own line when the title is too long */
+.hint { margin-left: auto; color: var(--muted); font-size: 11px; white-space: nowrap; }
 
 h3 { font-size: 14px; font-weight: 700; }
 
 h3.second { margin-top: 10px; }
 
-.sub { color: var(--muted); margin-top: 1px; }
+.sub { color: var(--muted); font-size: var(--fs-sm); margin-top: 1px; }
 
 .chart { position: relative; flex: 1 1 0; min-height: 0; }
 
@@ -172,8 +145,6 @@ h3.second { margin-top: 10px; }
 .key .muted, .muted { color: var(--muted); }
 
 .sw { display: inline-block; width: 12px; height: 10px; border-radius: 2px; }
-
-.v3-title { display: flex; align-items: baseline; gap: 10px; }
 
 #v3-name { display: flex; align-items: center; gap: 6px; }
 

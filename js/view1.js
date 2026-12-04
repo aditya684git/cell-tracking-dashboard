@@ -93,7 +93,7 @@ const View1 = (() => {
       .on("mouseleave", hideTip)
       .on("click", (e, d) => { e.stopPropagation(); toggleModel(d.model); });
 
-    // pooled markers on top so hollow ones never cover them
+    // average markers on top so hollow ones never cover them
     svg.selectAll(".mark.pool").raise();
 
     svg.append("rect").attr("class", "line-sel")
