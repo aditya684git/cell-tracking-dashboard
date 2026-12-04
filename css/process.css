@@ -210,3 +210,12 @@ footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; color: var(--m
   h1 { font-size: 26px; }
   .grid2, .grid3, .views3 { grid-template-columns: 1fr; }
 }
+
+@media print {
+  .topbar { display: none; }
+  figure, table, blockquote, .why, .stats, .grid2, .grid3, .finding { break-inside: avoid; }
+  h2, h3, h4, .credit { break-after: avoid; }
+  /* block-level so the heading and credit stay with the figures below */
+  .credit { display: flex; width: fit-content; }
+  img { max-width: 100%; }
+}

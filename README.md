@@ -6,6 +6,9 @@ Team: Aditya Choudhury, Akshay Mhetre, Daniel Shull.
 A D3.js dashboard that compares three cell-tracking models (LAP, Trackastra, LineageMapper) with expert ground truth
 on 12 microscopy sequences from 4 cell lines (MCF10A, HEK293T, U87, MDA-MB-231). All 330,284 labelled links are used.
 
+- [Process book (PDF)](process-book.pdf), also on the site as [process.html](process.html)
+- [AI use statement (PDF)](ai-use-statement.pdf)
+
 ## The dashboard
 
 All three views are on one screen and are linked:
