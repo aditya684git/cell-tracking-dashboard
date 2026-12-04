@@ -218,4 +218,15 @@ footer { max-width: 1080px; margin: 0 auto; padding: 0 24px 40px; color: var(--m
   /* block-level so the heading and credit stay with the figures below */
   .credit { display: flex; width: fit-content; }
   img { max-width: 100%; }
+  body { background: #fff; }
+  /* no box edges, so nothing looks cut open at a page break */
+  section { border: 0; border-radius: 0; padding: 0; margin-top: 36px; }
+  /* a relative link is dead in a PDF */
+  footer a[href="index.html"] { display: none; }
+  /* full-dashboard screenshots span both columns so their text stays readable */
+  .grid2 > figure:has(img[src^="img/d3_dashboard"]),
+  .grid2 > figure:has(img[src="img/d3_linked.png"]) { grid-column: 1 / -1; }
+  /* these grids are now taller than a page, so let them break between rows */
+  .grid2:has(img[src^="img/d3_dashboard"]),
+  .grid2:has(img[src="img/d3_linked.png"]) { break-inside: auto; }
 }
